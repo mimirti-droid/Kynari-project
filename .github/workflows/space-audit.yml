@@ -1,0 +1,47 @@
+name: Space audit
+
+# Auditoría EN SECO del espacio de kynari.io: borradores y archivos sin uso.
+# Solo lee de Ghost (GET/HEAD). No borra nada.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [space-audit]
+    paths:
+      - tools/space_audit.py
+      - tools/space-inventory/**
+      - .github/workflows/space-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - run: pip install -r tools/requirements.txt
+
+      - name: Auditoría
+        working-directory: tools
+        env:
+          GHOST_ADMIN_KEY: ${{ secrets.GHOST_ADMIN_KEY }}
+        run: |
+          ARGS=""
+          for f in space-inventory/*.tsv; do [ -f "$f" ] && ARGS="$ARGS --inventory $f"; done
+          python space_audit.py $ARGS --out space_audit.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: space-audit-${{ github.run_id }}
+          path: tools/space_audit.json
+          retention-days: 30
