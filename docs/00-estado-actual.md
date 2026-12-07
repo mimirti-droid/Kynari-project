@@ -5,7 +5,7 @@
 | Pieza | Herramienta |
 | --- | --- |
 | CMS y web | **Ghost CMS** self-hosted en Railway |
-| Tema | `kynari-theme v1.0.0`, tema propio de Ghost hecho desde cero con el design system de Kynari |
+| Tema | `kynari-theme v2.2.3`, tema propio de Ghost hecho desde cero con el design system de Kynari |
 | Dominio | `kynari.io`, registrado en Namecheap (conexión a Railway pendiente) |
 | Publicación | `kynari-publisher.mjs` + `kynari-server.mjs` + `kynari-panel.html`, publicando directo en Ghost vía Admin API |
 | Texto | Claude API |
